@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionViewHandler2Crash.StartPage"
+             Title="StartPage">
+    <VerticalStackLayout Padding="10">
+        <Label Text="To reproduce the crash:" FontAttributes="Bold"/>
+        <Label Text="- Run this App on an iPad"/>
+        <Label Text="- Click the button to show a Page with CollectionView"/>
+        <Label Text="- Click the Back-Button to go back to this Page"/>
+        <Label Text="- Rotate the Device 90°"/>
+        <Label Text="- Click the Button again to go to the CollectionView Page"/>
+        <Label Text="=> now it crashes when the code set new Column/Span-Count"/>
+        <Button Text="Click me" Clicked="Button_Clicked"/>
+
+        <Label Text="This happens with the 'CollectionViewHandler2' only" Margin="0, 40, 0, 0"/>
+        <Label Text="Go to the MauiProgram.cs and remove this handle, do the steps again (see above) => no crash"/>
+    </VerticalStackLayout>
+</ContentPage>

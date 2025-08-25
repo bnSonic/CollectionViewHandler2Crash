@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+		xmlns:local="clr-namespace:CollectionViewHandler2Crash"
+			 x:Class="CollectionViewHandler2Crash.TestPage1"
+             Title="TestPage1"
+             x:Name="THIS">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:ImagesDataTemplateSelector x:Key="DataTemplateSelector"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid
+        IgnoreSafeArea="True"
+        Padding="0, 5, 0, 5">
+
+        <!-- ItemsLayout="VerticalGrid, 3" -->
+        <CollectionView
+            ItemsSource="{Binding Items}"
+            ItemTemplate="{StaticResource DataTemplateSelector}"
+            Footer="True"
+            >
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout
+                    HorizontalItemSpacing="0"
+                    Orientation="Vertical"
+                    Span="{Binding Columns, Source={Reference THIS}}"
+                    VerticalItemSpacing="4" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.FooterTemplate>
+                <DataTemplate>
+                    <BoxView HeightRequest="150" BackgroundColor="Transparent"/>
+                </DataTemplate>
+            </CollectionView.FooterTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
